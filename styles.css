@@ -53,6 +53,7 @@ body {
 
 .page {
   min-height: 100vh;
+  min-height: 100svh;
 }
 
 .hero {
@@ -60,6 +61,7 @@ body {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
+  min-height: 100svh;
   overflow: hidden;
   isolation: isolate;
   padding: clamp(12px, 2vh, 24px) clamp(16px, 4vw, 64px)
@@ -75,6 +77,10 @@ body {
   height: 100lvh;
   z-index: -2;
   background: url("./assets/full-hero.png") center / cover no-repeat;
+  background-image: image-set(
+    url("./assets/full-hero.webp") type("image/webp"),
+    url("./assets/full-hero.png") type("image/png")
+  );
 }
 
 .hero::before {
@@ -492,6 +498,7 @@ body {
     flex-direction: column;
     height: auto;
     min-height: 100vh;
+    min-height: 100svh;
     max-height: none;
     padding: clamp(12px, 2vh, 24px) clamp(16px, 4vw, 64px)
       clamp(16px, 2vh, 24px);
@@ -731,5 +738,25 @@ body {
 
   .right {
     width: min(100%, calc(100vw - 24px));
+  }
+}
+
+/* Portrait phones only see ~26% of the hero width — serve a cropped, lighter bg */
+@media (max-width: 600px) and (orientation: portrait) {
+  .hero__bg {
+    background-image: image-set(
+      url("./assets/full-hero-mobile.webp") type("image/webp")
+    );
+    background-position: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cube {
+    animation: none;
+  }
+
+  .fade-in-up {
+    animation: none;
   }
 }
